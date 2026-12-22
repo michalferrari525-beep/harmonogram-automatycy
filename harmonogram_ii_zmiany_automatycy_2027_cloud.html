@@ -1,0 +1,1176 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Harmonogram II Zmiany — Automatycy 2027</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+          },
+          colors: {
+            brand: {
+              DEFAULT: '#1E3A5F',
+              light: '#2B4F7E',
+              dark: '#14263E',
+              50: '#F0F4F8',
+              100: '#D9E2EC',
+            }
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    body {
+      background-color: #F4F7FA;
+      color: #0F172A;
+      -webkit-tap-highlight-color: transparent;
+    }
+    /* Ukrycie paska przewijania dla poziomego menu zakładek na telefonach */
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .animate-fade-in {
+      animation: fadeIn 0.2s ease-out forwards;
+    }
+    /* Płynne pojawianie się modali na telefonie (bottom sheet) */
+    @keyframes slideUp {
+      from { transform: translateY(100%); opacity: 0.7; }
+      to { transform: translateY(0); opacity: 1; }
+    }
+    @media (max-width: 639px) {
+      .modal-sheet {
+        animation: slideUp 0.22s ease-out forwards;
+        border-bottom-left-radius: 0 !important;
+        border-bottom-right-radius: 0 !important;
+      }
+    }
+  </style>
+</head>
+<body class="font-sans antialiased min-h-screen flex flex-col">
+
+  <!-- Nagłówek główny -->
+  <header class="bg-brand text-white shadow-md sticky top-0 z-30">
+    <div class="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8">
+      <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between py-3 gap-2.5">
+        <div class="flex items-center justify-between gap-2">
+          <div class="flex items-center gap-2.5 min-w-0">
+            <div class="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-white/15 flex items-center justify-center shrink-0">
+              <svg class="w-5 h-5 sm:w-6 sm:h-6 text-white" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z" />
+                <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+              </svg>
+            </div>
+            <div class="min-w-0">
+              <h1 class="text-base sm:text-xl font-bold tracking-tight truncate leading-tight">Harmonogram II Zmiany 2027</h1>
+              <div class="flex items-center gap-2 mt-0.5">
+                <span id="sync-badge" class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full text-[10px] sm:text-xs font-semibold bg-white/15 text-brand-100 border border-white/15">
+                  <span id="sync-dot" class="w-1.5 h-1.5 rounded-full bg-amber-400 animate-pulse"></span>
+                  <span id="sync-text">Łączenie z chmurą...</span>
+                </span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Główne przyciski akcji -->
+        <div class="grid grid-cols-2 sm:flex items-center gap-2">
+          <button id="btn-open-swap" type="button" class="inline-flex items-center justify-center gap-1.5 px-3 py-2.5 sm:py-2 rounded-xl bg-amber-500 hover:bg-amber-600 text-slate-950 font-bold text-xs sm:text-sm shadow-sm transition active:scale-[0.98]">
+            <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M8 7h12m0 0l-4-4m4 4l-4 4m0 6H4m0 0l4 4m-4-4l4-4" />
+            </svg>
+            <span>Zamiana 1:1</span>
+          </button>
+          <button id="btn-export-csv" type="button" class="inline-flex items-center justify-center gap-1.5 px-3 py-2.5 sm:py-2 rounded-xl bg-white/15 hover:bg-white/25 text-white font-semibold text-xs sm:text-sm border border-white/20 transition active:scale-[0.98]">
+            <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" />
+            </svg>
+            <span>Eksport CSV</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Pasek zakładek (przewijany płynnie na telefonach) -->
+      <nav id="tabs-nav" class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-0 -mb-px" aria-label="Zakładki harmonogramu">
+        <!-- Generowane dynamicznie -->
+      </nav>
+    </div>
+  </header>
+
+  <!-- Główny obszar treści -->
+  <main class="flex-1 max-w-7xl w-full mx-auto px-3 sm:px-6 lg:px-8 py-4 sm:py-6 pb-16">
+    <!-- Kontener na dynamiczny widok -->
+    <div id="app-view" class="animate-fade-in">
+      <div class="bg-white rounded-2xl border border-slate-200 p-8 text-center shadow-sm">
+        <div class="inline-block w-8 h-8 border-4 border-brand/20 border-t-brand rounded-full animate-spin mb-3"></div>
+        <p class="text-sm font-medium text-slate-600">Wczytywanie harmonogramu zespołu z chmury...</p>
+      </div>
+    </div>
+  </main>
+
+  <!-- Stopka -->
+  <footer class="bg-white border-t border-slate-200 mt-auto">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3.5 flex flex-col sm:flex-row items-center justify-between gap-1.5 text-xs text-slate-500">
+      <span>Harmonogram II zmiany &bull; Zespół 5 automatyków &bull; Rok 2027</span>
+      <span id="footer-sync-info">Synchronizacja w czasie rzeczywistym (Pn, 4 sty 2027 – W01)</span>
+    </div>
+  </footer>
+
+  <!-- Modal: Edycja pojedynczego tygodnia (wygodny na telefonie) -->
+  <div id="edit-modal" class="fixed inset-0 z-50 hidden items-end sm:items-center justify-center bg-slate-900/60 backdrop-blur-sm sm:p-4">
+    <div class="modal-sheet bg-white rounded-t-3xl sm:rounded-2xl shadow-2xl w-full max-w-lg overflow-hidden border border-slate-200">
+      <div class="bg-brand px-5 py-4 flex items-center justify-between">
+        <div>
+          <h2 id="edit-modal-title" class="font-bold text-base sm:text-lg text-white">Edycja tygodnia</h2>
+          <p id="edit-modal-subtitle" class="text-xs text-brand-100 mt-0.5"></p>
+        </div>
+        <button id="edit-modal-close" type="button" class="text-white/80 hover:text-white p-2 rounded-xl hover:bg-white/10 transition">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+
+      <div class="p-5 space-y-4">
+        <div class="rounded-xl bg-slate-50 border border-slate-200 px-3.5 py-2.5 flex items-center justify-between text-xs">
+          <span class="text-slate-500 font-medium">Z cyklu bazowego (Plan):</span>
+          <strong id="edit-base-person" class="text-slate-800 font-bold"></strong>
+        </div>
+
+        <div>
+          <label for="edit-actual-select" class="block text-xs font-bold text-slate-700 uppercase tracking-wide mb-1.5">Faktycznie II zmiana</label>
+          <select id="edit-actual-select" class="w-full rounded-xl border border-slate-300 bg-white px-3.5 py-3 text-sm font-semibold text-slate-900 focus:outline-none focus:ring-2 focus:ring-brand/40 focus:border-brand"></select>
+        </div>
+
+        <div>
+          <label for="edit-type-select" class="block text-xs font-bold text-slate-700 uppercase tracking-wide mb-1.5">Typ zmiany</label>
+          <select id="edit-type-select" class="w-full rounded-xl border border-slate-300 bg-white px-3.5 py-3 text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-brand/40 focus:border-brand"></select>
+        </div>
+
+        <div>
+          <label for="edit-notes-input" class="block text-xs font-bold text-slate-700 uppercase tracking-wide mb-1.5">Uwagi / Powód (opcjonalnie)</label>
+          <textarea id="edit-notes-input" rows="2" placeholder="np. Zamiana z W18, delegacja do Poznania..." class="w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-brand/40 focus:border-brand resize-none"></textarea>
+        </div>
+      </div>
+
+      <div class="bg-slate-50 px-5 py-4 flex items-center justify-between gap-2 border-t border-slate-200">
+        <button id="edit-quick-swap-btn" type="button" class="px-3.5 py-2.5 rounded-xl text-xs sm:text-sm font-semibold text-amber-800 bg-amber-100 hover:bg-amber-200 transition">
+          Zamień 1:1
+        </button>
+        <div class="flex items-center gap-2">
+          <button id="edit-cancel-btn" type="button" class="px-4 py-2.5 rounded-xl text-sm font-medium text-slate-700 hover:bg-slate-200/70 transition">Anuluj</button>
+          <button id="edit-save-btn" type="button" class="px-5 py-2.5 rounded-xl text-sm font-bold bg-brand hover:bg-brand-light text-white shadow-sm transition active:scale-[0.98]">Zapisz</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal: Szybka zamiana 1:1 -->
+  <div id="swap-modal" class="fixed inset-0 z-50 hidden items-end sm:items-center justify-center bg-slate-900/60 backdrop-blur-sm sm:p-4">
+    <div class="modal-sheet bg-white rounded-t-3xl sm:rounded-2xl shadow-2xl w-full max-w-lg overflow-hidden border border-slate-200">
+      <div class="bg-brand px-5 py-4 flex items-center justify-between">
+        <div class="flex items-center gap-2.5 text-white">
+          <svg class="w-5 h-5 text-amber-400" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M8 7h12m0 0l-4-4m4 4l-4 4m0 6H4m0 0l4 4m-4-4l4-4" />
+          </svg>
+          <h2 class="font-bold text-base sm:text-lg">Szybka zamiana 1:1</h2>
+        </div>
+        <button id="swap-modal-close" type="button" class="text-white/80 hover:text-white p-2 rounded-xl hover:bg-white/10 transition">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+
+      <div class="p-5 space-y-4">
+        <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
+          Wybierz dwa tygodnie, aby zamienić w nich osoby na <strong>II zmianie</strong>. Reszta harmonogramu pozostanie bez zmian, a zmiana pojawi się od razu na wszystkich telefonach.
+        </p>
+
+        <div class="space-y-3">
+          <div>
+            <label for="swap-week-1" class="block text-xs font-bold text-slate-700 uppercase tracking-wide mb-1">Tydzień A</label>
+            <select id="swap-week-1" class="w-full rounded-xl border border-slate-300 bg-slate-50 px-3 py-3 text-sm font-medium text-slate-900 focus:outline-none focus:ring-2 focus:ring-brand/40 focus:border-brand"></select>
+          </div>
+          <div class="flex justify-center">
+            <span class="inline-flex items-center justify-center w-9 h-9 rounded-full bg-brand-50 text-brand border border-brand-100">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M7 16V4m0 0L3 8m4-4l4 4m6 0v12m0 0l4-4m-4 4l-4-4" />
+              </svg>
+            </span>
+          </div>
+          <div>
+            <label for="swap-week-2" class="block text-xs font-bold text-slate-700 uppercase tracking-wide mb-1">Tydzień B</label>
+            <select id="swap-week-2" class="w-full rounded-xl border border-slate-300 bg-slate-50 px-3 py-3 text-sm font-medium text-slate-900 focus:outline-none focus:ring-2 focus:ring-brand/40 focus:border-brand"></select>
+          </div>
+        </div>
+
+        <div id="swap-preview" class="rounded-xl bg-slate-50 border border-slate-200 p-3.5 text-xs text-slate-700"></div>
+        <div id="swap-error" class="hidden rounded-xl bg-red-50 border border-red-200 px-3 py-2.5 text-xs text-red-700 font-semibold"></div>
+      </div>
+
+      <div class="bg-slate-50 px-5 py-4 flex items-center justify-end gap-2 border-t border-slate-200">
+        <button id="swap-cancel" type="button" class="px-4 py-2.5 rounded-xl text-sm font-medium text-slate-700 hover:bg-slate-200/70 transition">Anuluj</button>
+        <button id="swap-confirm" type="button" class="px-5 py-2.5 rounded-xl text-sm font-bold bg-brand hover:bg-brand-light text-white shadow-sm transition active:scale-[0.98]">Zatwierdź zamianę</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal: Potwierdzenie resetu -->
+  <div id="reset-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/60 backdrop-blur-sm p-4">
+    <div class="bg-white rounded-2xl shadow-2xl w-full max-w-md overflow-hidden border border-slate-200 animate-fade-in">
+      <div class="p-5">
+        <div class="flex items-start gap-3">
+          <div class="w-10 h-10 rounded-full bg-red-100 text-red-600 flex items-center justify-center shrink-0">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" />
+            </svg>
+          </div>
+          <div>
+            <h3 class="text-base font-bold text-slate-900">Resetować cały harmonogram 2027?</h3>
+            <p class="mt-1 text-sm text-slate-600">
+              Wszystkie zamiany, typy zmian oraz notatki zostaną usunięte u <strong>wszystkich 5 osób w chmurze</strong> i przywrócone do czystego cyklu bazowego.
+            </p>
+          </div>
+        </div>
+      </div>
+      <div class="bg-slate-50 px-5 py-3.5 flex items-center justify-end gap-2 border-t border-slate-200">
+        <button id="reset-cancel" type="button" class="px-4 py-2.5 rounded-xl text-sm font-medium text-slate-700 hover:bg-slate-200/70 transition">Anuluj</button>
+        <button id="reset-confirm" type="button" class="px-4 py-2.5 rounded-xl text-sm font-bold bg-red-600 hover:bg-red-700 text-white shadow-sm transition">Tak, resetuj</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast (powiadomienie) -->
+  <div id="toast" class="fixed bottom-5 left-1/2 -translate-x-1/2 sm:left-auto sm:translate-x-0 sm:right-5 z-50 hidden">
+    <div class="bg-slate-900 text-white px-4 py-3 rounded-2xl shadow-xl flex items-center gap-2.5 text-sm font-medium border border-slate-700 whitespace-nowrap">
+      <svg class="w-4 h-4 text-emerald-400 shrink-0" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+      </svg>
+      <span id="toast-message">Zsynchronizowano</span>
+    </div>
+  </div>
+
+  <!-- Firebase SDK + Logika aplikacji -->
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+    import { getAuth, signInAnonymously, signInWithCustomToken } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+    import { getFirestore, doc, setDoc, onSnapshot } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+    const DEFAULT_TEAM = ['Automatyk 1', 'Automatyk 2', 'Automatyk 3', 'Automatyk 4', 'Automatyk 5'];
+    const CHANGE_TYPES = ['Plan', 'Zamiana 1:1', 'Delegacja', 'Urlop', 'Chorobowe', 'Inne'];
+
+   // Konfiguracja Firebase dla wdrożenia statycznego
+const appId = typeof __app_id !== 'undefined' ? __app_id : 'automatycy-harmonogram-2027';
+const firebaseConfig = {
+  apiKey: "AIzaSyBYbML1tn1ExmcPxxES4r_oME-6VR0YA30",
+  authDomain: "harmonogram-automatycy.firebaseapp.com",
+  projectId: "harmonogram-automatycy",
+  storageBucket: "harmonogram-automatycy.firebasestorage.app",
+  messagingSenderId: "339134280320",
+  appId: "1:339134280320:web:d92d8332962566043eec65",
+  measurementId: "G-D2PE9BPJJL"
+};
+
+    // Generowanie 52 tygodni roku 2027 (start: Poniedziałek, 4 stycznia 2027)
+    function generateBaseWeeks() {
+      const weeks = [];
+      const startMonday = new Date(2027, 0, 4);
+      for (let i = 0; i < 52; i++) {
+        const mon = new Date(startMonday);
+        mon.setDate(startMonday.getDate() + i * 7);
+        const sun = new Date(mon);
+        sun.setDate(mon.getDate() + 6);
+
+        weeks.push({
+          num: i + 1,
+          code: 'W' + String(i + 1).padStart(2, '0'),
+          startISO: toISODate(mon),
+          endISO: toISODate(sun),
+          startLabel: formatShortDate(mon),
+          endLabel: formatShortDate(sun),
+          quarter: Math.min(Math.floor(i / 13) + 1, 4),
+          baseIdx: i % 5,
+          actualIdx: i % 5,
+          changeType: 'Plan',
+          notes: ''
+        });
+      }
+      return weeks;
+    }
+
+    function toISODate(d) {
+      return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+    }
+
+    function formatShortDate(d) {
+      return `${String(d.getDate()).padStart(2, '0')}.${String(d.getMonth() + 1).padStart(2, '0')}`;
+    }
+
+    function getCurrentOrNextWeekNum() {
+      const todayISO = toISODate(new Date());
+      for (const w of state.weeks) {
+        if ((todayISO >= w.startISO && todayISO <= w.endISO) || todayISO < w.startISO) {
+          return w.num;
+        }
+      }
+      return 1;
+    }
+
+    function escapeHTML(str) {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    // Wskaźnik stanu synchronizacji
+    function setSyncStatus(status, text) {
+      const dot = document.getElementById('sync-dot');
+      const txt = document.getElementById('sync-text');
+      const footer = document.getElementById('footer-sync-info');
+      if (!dot || !txt) return;
+
+      txt.textContent = text;
+      dot.className = 'w-1.5 h-1.5 rounded-full ';
+      if (status === 'synced') {
+        dot.className += 'bg-emerald-400';
+        if (footer) footer.textContent = 'Chmura aktywna • Wszystkie zmiany synchronizują się na żywo';
+      } else if (status === 'saving') {
+        dot.className += 'bg-amber-400 animate-pulse';
+      } else {
+        dot.className += 'bg-red-400';
+        if (footer) footer.textContent = 'Tryb lokalny (brak połączenia z bazą chmurową)';
+      }
+    }
+
+    let toastTimer = null;
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      document.getElementById('toast-message').textContent = msg;
+      toast.classList.remove('hidden');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => toast.classList.add('hidden'), 2600);
+    }
+
+    // Zapis całego stanu do Firebase Firestore
+    async function saveToCloud(successMsg) {
+      if (!docRef || !currentUser) {
+        if (successMsg) showToast(successMsg + ' (tylko lokalnie)');
+        return;
+      }
+      setSyncStatus('saving', 'Zapisywanie...');
+      try {
+        const payload = {
+          team: state.team,
+          weeks: state.weeks.map(w => ({
+            actualIdx: w.actualIdx,
+            changeType: w.changeType,
+            notes: w.notes
+          })),
+          updatedAt: new Date().toISOString()
+        };
+        await setDoc(docRef, payload, { merge: true });
+        setSyncStatus('synced', 'Zsynchronizowano');
+        if (successMsg) showToast(successMsg);
+      } catch (err) {
+        console.error('Błąd zapisu do Firestore:', err);
+        setSyncStatus('error', 'Błąd zapisu');
+        showToast('Nie udało się zapisać w chmurze');
+      }
+    }
+
+    // Inicjalizacja Firebase i nasłuchiwanie zmian na żywo
+    async function initFirebase() {
+      if (!firebaseConfig) {
+        setSyncStatus('error', 'Tryb podglądu');
+        renderApp();
+        return;
+      }
+
+      try {
+        const app = initializeApp(firebaseConfig);
+        auth = getAuth(app);
+        db = getFirestore(app);
+
+        // RULE 3: Uwierzytelnienie PRZED operacjami na bazie
+        if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
+          const cred = await signInWithCustomToken(auth, __initial_auth_token);
+          currentUser = cred.user;
+        } else {
+          const cred = await signInAnonymously(auth);
+          currentUser = cred.user;
+        }
+
+        if (!currentUser) {
+          setSyncStatus('error', 'Brak dostępu');
+          renderApp();
+          return;
+        }
+
+        // RULE 1: Ścisła ścieżka dla danych współdzielonych przez zespół
+        docRef = doc(db, 'artifacts', appId, 'public', 'data', 'schedule_2027', 'main');
+
+        // Subskrypcja w czasie rzeczywistym
+        onSnapshot(
+          docRef,
+          (snap) => {
+            if (snap.exists()) {
+              const data = snap.data();
+              if (Array.isArray(data.team) && data.team.length === 5) {
+                state.team = data.team.map((n, i) => (String(n || '').trim() || DEFAULT_TEAM[i]));
+              }
+              if (Array.isArray(data.weeks) && data.weeks.length === 52) {
+                const base = generateBaseWeeks();
+                state.weeks = base.map((b, i) => {
+                  const saved = data.weeks[i];
+                  if (!saved) return b;
+                  return {
+                    ...b,
+                    actualIdx: (saved.actualIdx >= 0 && saved.actualIdx < 5) ? saved.actualIdx : b.baseIdx,
+                    changeType: CHANGE_TYPES.includes(saved.changeType) ? saved.changeType : 'Plan',
+                    notes: typeof saved.notes === 'string' ? saved.notes : ''
+                  };
+                });
+              }
+            } else {
+              // Pierwsze uruchomienie — zapisanie bazowego planu w chmurze
+              saveToCloud();
+            }
+            state.cloudConnected = true;
+            setSyncStatus('synced', 'Zsynchronizowano');
+            isRemoteUpdating = true;
+            renderApp();
+            isRemoteUpdating = false;
+          },
+          (error) => {
+            console.error('Błąd synchronizacji Firestore:', error);
+            setSyncStatus('error', 'Błąd synchronizacji');
+            renderApp();
+          }
+        );
+      } catch (err) {
+        console.error('Błąd inicjalizacji Firebase:', err);
+        setSyncStatus('error', 'Tryb lokalny');
+        renderApp();
+      }
+    }
+
+    // Obliczanie bilansu dla 5 automatyków
+    function computeStats() {
+      const upcomingNum = getCurrentOrNextWeekNum();
+      const stats = state.team.map((name, idx) => ({
+        idx,
+        name,
+        plan: 0,
+        actual: 0,
+        balance: 0,
+        takenSubs: 0,
+        givenAway: 0,
+        nextWeek: null
+      }));
+
+      for (const w of state.weeks) {
+        stats[w.baseIdx].plan += 1;
+        stats[w.actualIdx].actual += 1;
+        if (w.actualIdx !== w.baseIdx) {
+          stats[w.actualIdx].takenSubs += 1;
+          stats[w.baseIdx].givenAway += 1;
+        }
+        if (w.num >= upcomingNum && !stats[w.actualIdx].nextWeek) {
+          stats[w.actualIdx].nextWeek = w;
+        }
+      }
+      for (const s of stats) s.balance = s.actual - s.plan;
+      return stats;
+    }
+
+    // Renderowanie górnego paska zakładek
+    function renderTabs() {
+      const nav = document.getElementById('tabs-nav');
+      const tabs = [
+        { id: 'overview', label: 'Ogólna rozpiska', icon: 'calendar' },
+        { id: 'balance', label: 'Bilans i Zespół', icon: 'chart' },
+        ...state.team.map((name, idx) => ({
+          id: `person-${idx}`,
+          label: name,
+          icon: 'user'
+        }))
+      ];
+
+      nav.innerHTML = tabs.map(t => {
+        const isActive = state.activeTab === t.id;
+        return `
+          <button type="button" data-tab="${t.id}" class="shrink-0 whitespace-nowrap px-3.5 py-2.5 rounded-t-xl text-xs sm:text-sm transition flex items-center gap-1.5 ${isActive ? 'bg-[#F4F7FA] text-brand font-bold shadow-sm' : 'text-brand-100 hover:text-white hover:bg-white/10 font-medium'}">
+            ${t.icon === 'calendar' ? '<svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>' : ''}
+            ${t.icon === 'chart' ? '<svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"/></svg>' : ''}
+            ${t.icon === 'user' ? `<span class="w-2 h-2 rounded-full ${isActive ? 'bg-brand' : 'bg-brand-100/70'}"></span>` : ''}
+            <span>${escapeHTML(t.label)}</span>
+          </button>
+        `;
+      }).join('');
+
+      nav.querySelectorAll('button[data-tab]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.activeTab = btn.getAttribute('data-tab');
+          renderApp();
+        });
+      });
+    }
+
+    // Widok 1: Ogólna rozpiska (W01–W52) — Karty na telefonie, Tabela na desktopie
+    function renderOverview() {
+      const container = document.getElementById('app-view');
+      const upcomingNum = getCurrentOrNextWeekNum();
+      const upcomingWeek = state.weeks.find(w => w.num === upcomingNum) || state.weeks[0];
+      const totalChanges = state.weeks.filter(w => w.actualIdx !== w.baseIdx).length;
+
+      const filteredWeeks = state.weeks.filter(w => {
+        if (state.filters.mode === 'changes' && w.actualIdx === w.baseIdx && w.changeType === 'Plan') return false;
+        if (state.filters.quarter !== 'all' && String(w.quarter) !== state.filters.quarter) return false;
+        const q = state.filters.search.trim().toLowerCase();
+        if (q) {
+          const hay = [w.code, w.startLabel, w.endLabel, state.team[w.baseIdx], state.team[w.actualIdx], w.changeType, w.notes].join(' ').toLowerCase();
+          if (!hay.includes(q)) return false;
+        }
+        return true;
+      });
+
+      container.innerHTML = `
+        <!-- Podsumowanie na górze -->
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 mb-4">
+          <div class="bg-white rounded-2xl p-4 border border-slate-200 shadow-sm flex items-center justify-between">
+            <div>
+              <p class="text-[11px] font-bold text-slate-500 uppercase tracking-wide">Bieżący / najbliższy</p>
+              <p class="text-base sm:text-lg font-extrabold text-brand mt-0.5">${upcomingWeek.code} (${upcomingWeek.startLabel}–${upcomingWeek.endLabel})</p>
+              <p class="text-xs text-slate-600 mt-0.5">II zmiana: <strong class="text-slate-900">${escapeHTML(state.team[upcomingWeek.actualIdx])}</strong></p>
+            </div>
+            <div class="w-10 h-10 rounded-xl bg-brand-50 text-brand flex items-center justify-center shrink-0">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+            </div>
+          </div>
+
+          <div class="bg-white rounded-2xl p-4 border border-slate-200 shadow-sm flex items-center justify-between">
+            <div>
+              <p class="text-[11px] font-bold text-slate-500 uppercase tracking-wide">Liczba zmian w 2027</p>
+              <p class="text-2xl font-extrabold ${totalChanges > 0 ? 'text-amber-600' : 'text-emerald-600'} mt-0.5">${totalChanges}</p>
+              <p class="text-xs text-slate-500">z 52 tygodni w roku</p>
+            </div>
+            <div class="w-10 h-10 rounded-xl bg-amber-50 text-amber-600 flex items-center justify-center shrink-0">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8 7h12m0 0l-4-4m4 4l-4 4m0 6H4m0 0l4 4m-4-4l4-4"/></svg>
+            </div>
+          </div>
+
+          <button type="button" id="quick-go-balance" class="bg-white hover:bg-brand-50/40 text-left rounded-2xl p-4 border border-slate-200 shadow-sm flex items-center justify-between transition">
+            <div>
+              <p class="text-[11px] font-bold text-slate-500 uppercase tracking-wide">Zespół automatyków</p>
+              <p class="text-2xl font-extrabold text-slate-900 mt-0.5">5 osób</p>
+              <p class="text-xs font-semibold text-brand mt-0.5">Edytuj imiona / bilans &rarr;</p>
+            </div>
+            <div class="w-10 h-10 rounded-xl bg-slate-100 text-slate-700 flex items-center justify-center shrink-0">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+            </div>
+          </button>
+        </div>
+
+        <!-- Pasek filtrów -->
+        <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-3 sm:p-4 mb-4 space-y-3 sm:space-y-0 sm:flex sm:items-center sm:justify-between sm:gap-3">
+          <div class="flex flex-wrap items-center gap-2">
+            <div class="inline-flex rounded-xl bg-slate-100 p-1 w-full sm:w-auto">
+              <button type="button" data-filter-mode="all" class="flex-1 sm:flex-initial px-3 py-2 sm:py-1.5 rounded-lg text-xs font-bold transition ${state.filters.mode === 'all' ? 'bg-white text-brand shadow-sm' : 'text-slate-600'}">Wszystkie</button>
+              <button type="button" data-filter-mode="changes" class="flex-1 sm:flex-initial px-3 py-2 sm:py-1.5 rounded-lg text-xs font-bold transition ${state.filters.mode === 'changes' ? 'bg-white text-amber-700 shadow-sm' : 'text-slate-600'}">Tylko zmiany (${totalChanges})</button>
+            </div>
+
+            <select id="filter-quarter" class="w-full sm:w-auto rounded-xl border border-slate-300 bg-white px-3 py-2 sm:py-1.5 text-xs font-semibold text-slate-700 focus:outline-none focus:ring-2 focus:ring-brand/30">
+              <option value="all" ${state.filters.quarter === 'all' ? 'selected' : ''}>Cały rok (Q1–Q4)</option>
+              <option value="1" ${state.filters.quarter === '1' ? 'selected' : ''}>Q1 (W01–W13)</option>
+              <option value="2" ${state.filters.quarter === '2' ? 'selected' : ''}>Q2 (W14–W26)</option>
+              <option value="3" ${state.filters.quarter === '3' ? 'selected' : ''}>Q3 (W27–W39)</option>
+              <option value="4" ${state.filters.quarter === '4' ? 'selected' : ''}>Q4 (W40–W52)</option>
+            </select>
+          </div>
+
+          <div class="relative w-full sm:w-64 lg:w-72">
+            <svg class="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/>
+            </svg>
+            <input id="filter-search" type="text" value="${escapeHTML(state.filters.search)}" placeholder="Szukaj: W14, imię, powód..." class="w-full rounded-xl border border-slate-300 bg-slate-50 pl-9 pr-3 py-2 sm:py-1.5 text-sm sm:text-xs focus:bg-white focus:outline-none focus:ring-2 focus:ring-brand/30 focus:border-brand" />
+          </div>
+        </div>
+
+        <!-- WIDOK MOBILNY: Czytelne karty tygodniowe (md:hidden) -->
+        <div class="space-y-2.5 md:hidden">
+          ${filteredWeeks.length === 0 ? `
+            <div class="bg-white rounded-2xl border border-slate-200 p-8 text-center text-sm text-slate-500">Brak tygodni spełniających filtry.</div>
+          ` : filteredWeeks.map(w => {
+            const isChanged = w.actualIdx !== w.baseIdx;
+            const isUpcoming = w.num === upcomingNum;
+            const borderCls = isUpcoming ? 'border-brand ring-1 ring-brand/20 bg-sky-50/60' : (isChanged ? 'border-amber-300 bg-amber-50/40' : 'border-slate-200 bg-white');
+            return `
+              <button type="button" data-edit-week="${w.num}" class="w-full text-left rounded-2xl border p-4 shadow-sm active:scale-[0.99] transition ${borderCls}">
+                <div class="flex items-start justify-between gap-2 mb-2">
+                  <div class="flex items-center gap-2">
+                    <span class="text-base font-extrabold text-brand">${w.code}</span>
+                    <span class="text-xs font-medium text-slate-500">${w.startLabel} – ${w.endLabel}</span>
+                    ${isUpcoming ? '<span class="px-1.5 py-0.5 text-[10px] font-bold rounded bg-brand text-white">BLISKI</span>' : ''}
+                  </div>
+                  ${isChanged
+                    ? '<span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-amber-100 text-amber-800 border border-amber-200 shrink-0">ZMIANA</span>'
+                    : '<span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-emerald-100 text-emerald-800 border border-emerald-200 shrink-0">Plan</span>'
+                  }
+                </div>
+                <div class="flex items-center justify-between gap-2">
+                  <div>
+                    <div class="text-[11px] text-slate-500">Faktycznie II zmiana:</div>
+                    <div class="text-sm font-bold text-slate-900">${escapeHTML(state.team[w.actualIdx])}</div>
+                  </div>
+                  ${isChanged ? `<div class="text-right"><div class="text-[10px] text-slate-400">Bazowo:</div><div class="text-xs font-medium text-slate-500 line-through">${escapeHTML(state.team[w.baseIdx])}</div></div>` : ''}
+                </div>
+                ${(w.changeType !== 'Plan' || w.notes) ? `
+                  <div class="mt-2.5 pt-2 border-t border-slate-200/70 flex flex-wrap items-center gap-1.5 text-xs text-slate-600">
+                    <span class="px-2 py-0.5 rounded-md bg-slate-100 font-semibold text-slate-700">${escapeHTML(w.changeType)}</span>
+                    ${w.notes ? `<span class="truncate">${escapeHTML(w.notes)}</span>` : ''}
+                  </div>
+                ` : ''}
+              </button>
+            `;
+          }).join('')}
+        </div>
+
+        <!-- WIDOK DESKTOPOWY: Tabela (hidden md:block) -->
+        <div class="hidden md:block bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse">
+              <thead>
+                <tr class="bg-slate-50 border-b border-slate-200 text-[11px] font-bold text-slate-500 uppercase tracking-wider">
+                  <th class="px-4 py-3 w-28">Tydzień</th>
+                  <th class="px-4 py-3 w-36">Daty (Pn–Nd)</th>
+                  <th class="px-4 py-3 w-40">Cykl bazowy</th>
+                  <th class="px-4 py-3 w-44">Faktycznie II zmiana</th>
+                  <th class="px-4 py-3 w-28 text-center">Status</th>
+                  <th class="px-4 py-3 w-32">Typ zmiany</th>
+                  <th class="px-4 py-3">Uwagi / Powód</th>
+                  <th class="px-4 py-3 w-24 text-right">Akcja</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-slate-100 text-sm">
+                ${filteredWeeks.length === 0 ? `
+                  <tr><td colspan="8" class="px-4 py-10 text-center text-slate-500">Brak tygodni spełniających filtry.</td></tr>
+                ` : filteredWeeks.map(w => {
+                  const isChanged = w.actualIdx !== w.baseIdx;
+                  const isUpcoming = w.num === upcomingNum;
+                  const rowBg = isUpcoming ? 'bg-sky-50/70 hover:bg-sky-50' : (isChanged ? 'bg-amber-50/40 hover:bg-amber-50/70' : 'hover:bg-slate-50');
+                  return `
+                    <tr class="${rowBg} transition-colors cursor-pointer" data-edit-week="${w.num}">
+                      <td class="px-4 py-3 font-extrabold text-brand whitespace-nowrap">
+                        ${w.code}
+                        ${isUpcoming ? '<span class="ml-1.5 px-1.5 py-0.5 text-[10px] font-bold rounded bg-brand text-white">BLISKI</span>' : ''}
+                      </td>
+                      <td class="px-4 py-3 text-slate-600 whitespace-nowrap">${w.startLabel} – ${w.endLabel}</td>
+                      <td class="px-4 py-3 text-slate-500 whitespace-nowrap">${escapeHTML(state.team[w.baseIdx])}</td>
+                      <td class="px-4 py-3 font-bold ${isChanged ? 'text-amber-900' : 'text-slate-900'} whitespace-nowrap">${escapeHTML(state.team[w.actualIdx])}</td>
+                      <td class="px-4 py-3 text-center whitespace-nowrap">
+                        ${isChanged
+                          ? '<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-bold bg-amber-100 text-amber-800 border border-amber-200">ZMIANA</span>'
+                          : '<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-bold bg-emerald-100 text-emerald-800 border border-emerald-200">Plan</span>'
+                        }
+                      </td>
+                      <td class="px-4 py-3 text-xs font-medium text-slate-700 whitespace-nowrap">${escapeHTML(w.changeType)}</td>
+                      <td class="px-4 py-3 text-xs text-slate-600 max-w-xs truncate">${w.notes ? escapeHTML(w.notes) : '<span class="text-slate-300">—</span>'}</td>
+                      <td class="px-4 py-3 text-right whitespace-nowrap">
+                        <span class="text-xs font-bold text-brand hover:underline">Edytuj</span>
+                      </td>
+                    </tr>
+                  `;
+                }).join('')}
+              </tbody>
+            </table>
+          </div>
+        </div>
+      `;
+
+      // Podpięcie zdarzeń
+      document.getElementById('quick-go-balance')?.addEventListener('click', () => {
+        state.activeTab = 'balance';
+        renderApp();
+      });
+      container.querySelectorAll('button[data-filter-mode]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.filters.mode = btn.getAttribute('data-filter-mode');
+          renderOverview();
+        });
+      });
+      document.getElementById('filter-quarter')?.addEventListener('change', (e) => {
+        state.filters.quarter = e.target.value;
+        renderOverview();
+      });
+      const searchEl = document.getElementById('filter-search');
+      if (searchEl) {
+        searchEl.addEventListener('input', (e) => {
+          const val = e.target.value;
+          const pos = e.target.selectionStart;
+          state.filters.search = val;
+          renderOverview();
+          const newS = document.getElementById('filter-search');
+          if (newS) { newS.focus(); newS.setSelectionRange(pos, pos); }
+        });
+      }
+      container.querySelectorAll('[data-edit-week]').forEach(el => {
+        el.addEventListener('click', () => openEditModal(Number(el.getAttribute('data-edit-week'))));
+      });
+    }
+
+    // Widok 2: Bilans i Zespół
+    function renderBalance() {
+      const container = document.getElementById('app-view');
+      const stats = computeStats();
+      const maxWeeks = Math.max(...stats.map(s => Math.max(s.plan, s.actual)), 12);
+
+      container.innerHTML = `
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+          <!-- Edycja imion zespołu -->
+          <div class="lg:col-span-5 bg-white rounded-2xl border border-slate-200 shadow-sm p-5">
+            <h2 class="text-base font-bold text-slate-900">Skład zespołu (5 automatyków)</h2>
+            <p class="text-xs text-slate-500 mt-0.5 mb-4">Zmiana imienia automatycznie aktualizuje wszystkie zakładki i synchronizuje się w chmurze.</p>
+
+            <div class="space-y-3">
+              ${state.team.map((name, idx) => `
+                <div class="flex items-center gap-3">
+                  <span class="w-9 h-9 rounded-xl bg-brand-50 text-brand font-extrabold text-xs flex items-center justify-center shrink-0 border border-brand-100">${String.fromCharCode(65 + idx)}</span>
+                  <input type="text" data-team-idx="${idx}" value="${escapeHTML(name)}" placeholder="Imię i nazwisko" class="flex-1 rounded-xl border border-slate-300 bg-slate-50 focus:bg-white px-3.5 py-2.5 text-sm font-semibold text-slate-900 focus:outline-none focus:ring-2 focus:ring-brand/30 focus:border-brand" />
+                </div>
+              `).join('')}
+            </div>
+
+            <div class="mt-6 pt-4 border-t border-slate-200 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+              <span class="text-xs text-slate-500">Przywróć czysty cykl bazowy dla wszystkich 52 tygodni.</span>
+              <button id="btn-open-reset" type="button" class="shrink-0 inline-flex items-center justify-center gap-1.5 px-3.5 py-2.5 rounded-xl text-xs font-bold text-red-700 bg-red-50 hover:bg-red-100 border border-red-200 transition">
+                Resetuj do planu bazowego
+              </button>
+            </div>
+          </div>
+
+          <!-- Wykres słupkowy -->
+          <div class="lg:col-span-7 bg-white rounded-2xl border border-slate-200 shadow-sm p-5">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-5">
+              <div>
+                <h2 class="text-base font-bold text-slate-900">Plan bazowy vs. Faktycznie II zmiana</h2>
+                <p class="text-xs text-slate-500">Porównanie liczby tygodni w 2027 roku</p>
+              </div>
+              <div class="flex items-center gap-4 text-xs font-medium">
+                <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded bg-slate-300 inline-block"></span>Plan</span>
+                <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded bg-brand inline-block"></span>Faktycznie</span>
+              </div>
+            </div>
+
+            <div class="space-y-4">
+              ${stats.map(s => {
+                const planPct = Math.round((s.plan / maxWeeks) * 100);
+                const actPct = Math.round((s.actual / maxWeeks) * 100);
+                return `
+                  <div>
+                    <div class="flex items-center justify-between text-xs mb-1">
+                      <span class="font-bold text-slate-800">${escapeHTML(s.name)}</span>
+                      <span class="text-slate-500">Plan: <strong class="text-slate-700">${s.plan}</strong> &bull; Fakt.: <strong class="text-brand">${s.actual}</strong></span>
+                    </div>
+                    <div class="space-y-1.5">
+                      <div class="w-full bg-slate-100 rounded-full h-3 overflow-hidden">
+                        <div class="bg-slate-300 h-3 rounded-full transition-all duration-300" style="width:${planPct}%"></div>
+                      </div>
+                      <div class="w-full bg-slate-100 rounded-full h-3 overflow-hidden">
+                        <div class="bg-brand h-3 rounded-full transition-all duration-300" style="width:${actPct}%"></div>
+                      </div>
+                    </div>
+                  </div>
+                `;
+              }).join('')}
+            </div>
+          </div>
+        </div>
+
+        <!-- Tabela bilansu -->
+        <div class="mt-5 bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+          <div class="px-5 py-4 border-b border-slate-200">
+            <h2 class="text-base font-bold text-slate-900">Tabela bilansu rocznego 2027</h2>
+            <p class="text-xs text-slate-500 mt-0.5">0 = zielony &bull; ±1 = żółty &bull; ±2 i więcej = czerwony</p>
+          </div>
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse min-w-[560px]">
+              <thead>
+                <tr class="bg-slate-50 border-b border-slate-200 text-[11px] font-bold text-slate-500 uppercase tracking-wider">
+                  <th class="px-5 py-3">Automatyk</th>
+                  <th class="px-4 py-3 text-center">Plan bazowy</th>
+                  <th class="px-4 py-3 text-center">Faktycznie</th>
+                  <th class="px-4 py-3 text-center">Bilans (Fakt.−Plan)</th>
+                  <th class="px-4 py-3 text-center">Wzięte zastępstwa</th>
+                  <th class="px-5 py-3 text-right">Zakładka</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-slate-100 text-sm">
+                ${stats.map(s => {
+                  const abs = Math.abs(s.balance);
+                  let badge = 'bg-emerald-100 text-emerald-800 border-emerald-200';
+                  if (abs === 1) badge = 'bg-amber-100 text-amber-800 border-amber-200';
+                  if (abs >= 2) badge = 'bg-red-100 text-red-800 border-red-200';
+                  return `
+                    <tr class="hover:bg-slate-50 transition-colors">
+                      <td class="px-5 py-3.5 font-bold text-slate-900">${escapeHTML(s.name)}</td>
+                      <td class="px-4 py-3.5 text-center text-slate-600">${s.plan}</td>
+                      <td class="px-4 py-3.5 text-center font-extrabold text-brand">${s.actual}</td>
+                      <td class="px-4 py-3.5 text-center">
+                        <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-bold border ${badge}">${s.balance > 0 ? '+' + s.balance : s.balance}</span>
+                      </td>
+                      <td class="px-4 py-3.5 text-center text-slate-700 font-medium">${s.takenSubs}</td>
+                      <td class="px-5 py-3.5 text-right">
+                        <button type="button" data-open-person="${s.idx}" class="text-xs font-bold text-brand hover:underline">Otwórz &rarr;</button>
+                      </td>
+                    </tr>
+                  `;
+                }).join('')}
+              </tbody>
+            </table>
+          </div>
+        </div>
+      `;
+
+      // Zapis imion z opóźnieniem (debounce)
+      container.querySelectorAll('input[data-team-idx]').forEach(inp => {
+        inp.addEventListener('input', (e) => {
+          const idx = Number(inp.getAttribute('data-team-idx'));
+          state.team[idx] = e.target.value.trim() || DEFAULT_TEAM[idx];
+          renderTabs();
+          clearTimeout(saveTeamTimeout);
+          saveTeamTimeout = setTimeout(() => {
+            saveToCloud('Zaktualizowano skład zespołu');
+          }, 700);
+        });
+      });
+
+      document.getElementById('btn-open-reset')?.addEventListener('click', () => {
+        const m = document.getElementById('reset-modal');
+        m.classList.remove('hidden');
+        m.classList.add('flex');
+      });
+
+      container.querySelectorAll('button[data-open-person]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.activeTab = `person-${btn.getAttribute('data-open-person')}`;
+          renderApp();
+        });
+      });
+    }
+
+    // Widok 3: Indywidualna zakładka automatyka
+    function renderPerson(personIdx) {
+      const container = document.getElementById('app-view');
+      const stats = computeStats();
+      const s = stats[personIdx];
+
+      const relatedWeeks = state.weeks.filter(w => {
+        const isRel = (w.actualIdx === personIdx || w.baseIdx === personIdx);
+        if (!isRel) return false;
+        if (state.personViewMode === 'changes') return (w.actualIdx !== w.baseIdx || w.changeType !== 'Plan');
+        return true;
+      });
+
+      const abs = Math.abs(s.balance);
+      let balColor = 'text-emerald-600';
+      if (abs === 1) balColor = 'text-amber-600';
+      if (abs >= 2) balColor = 'text-red-600';
+
+      container.innerHTML = `
+        <div class="mb-4 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+          <div>
+            <h2 class="text-xl font-extrabold text-slate-900">${escapeHTML(s.name)}</h2>
+            <p class="text-xs text-slate-500">Indywidualny grafik II zmian w roku 2027</p>
+          </div>
+          <div class="inline-flex rounded-xl bg-slate-200/80 p-1 self-start">
+            <button type="button" data-person-mode="all" class="px-3 py-1.5 rounded-lg text-xs font-bold transition ${state.personViewMode === 'all' ? 'bg-white text-brand shadow-sm' : 'text-slate-600'}">Wszystkie</button>
+            <button type="button" data-person-mode="changes" class="px-3 py-1.5 rounded-lg text-xs font-bold transition ${state.personViewMode === 'changes' ? 'bg-white text-amber-700 shadow-sm' : 'text-slate-600'}">Tylko ze zmianą</button>
+          </div>
+        </div>
+
+        <!-- Karty KPI -->
+        <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 mb-5">
+          <div class="bg-white rounded-2xl p-4 border border-slate-200 shadow-sm">
+            <p class="text-[11px] font-bold text-slate-500 uppercase">Najbliższy tydzień</p>
+            <p class="text-lg font-extrabold text-brand mt-1">${s.nextWeek ? s.nextWeek.code : '—'}</p>
+            <p class="text-xs text-slate-500">${s.nextWeek ? `${s.nextWeek.startLabel}–${s.nextWeek.endLabel}` : 'Brak'}</p>
+          </div>
+          <div class="bg-white rounded-2xl p-4 border border-slate-200 shadow-sm">
+            <p class="text-[11px] font-bold text-slate-500 uppercase">Tygodni w 2027</p>
+            <p class="text-2xl font-extrabold text-slate-900 mt-1">${s.actual}</p>
+            <p class="text-xs text-slate-500">Plan: ${s.plan}</p>
+          </div>
+          <div class="bg-white rounded-2xl p-4 border border-slate-200 shadow-sm">
+            <p class="text-[11px] font-bold text-slate-500 uppercase">Bilans</p>
+            <p class="text-2xl font-extrabold ${balColor} mt-1">${s.balance > 0 ? '+' + s.balance : s.balance}</p>
+            <p class="text-xs text-slate-500">Fakt. − Plan</p>
+          </div>
+          <div class="bg-white rounded-2xl p-4 border border-slate-200 shadow-sm">
+            <p class="text-[11px] font-bold text-slate-500 uppercase">Zastępstwa</p>
+            <p class="text-2xl font-extrabold text-slate-900 mt-1">${s.takenSubs} <span class="text-xs font-medium text-slate-400">/ ${s.givenAway}</span></p>
+            <p class="text-xs text-slate-500">Wzięte / oddane</p>
+          </div>
+        </div>
+
+        <!-- Lista tygodni -->
+        <div class="space-y-2.5">
+          ${relatedWeeks.length === 0 ? `
+            <div class="bg-white rounded-2xl border border-slate-200 p-8 text-center text-sm text-slate-500">Brak tygodni w wybranym widoku.</div>
+          ` : relatedWeeks.map(w => {
+            const isNext = s.nextWeek && w.num === s.nextWeek.num;
+            let badgeHtml = '<span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-emerald-100 text-emerald-800 border border-emerald-200">Dyżur bazowy</span>';
+            let cardBg = isNext ? 'border-brand ring-1 ring-brand/20 bg-sky-50/50' : 'border-slate-200 bg-white';
+            if (w.actualIdx === personIdx && w.baseIdx !== personIdx) {
+              badgeHtml = '<span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-blue-100 text-blue-800 border border-blue-200">Wzięte zastępstwo</span>';
+              cardBg = 'border-blue-200 bg-blue-50/30';
+            } else if (w.baseIdx === personIdx && w.actualIdx !== personIdx) {
+              badgeHtml = `<span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-amber-100 text-amber-800 border border-amber-200">Oddany (${escapeHTML(state.team[w.actualIdx])})</span>`;
+              cardBg = 'border-amber-200 bg-amber-50/30';
+            }
+
+            return `
+              <div class="rounded-2xl border p-4 shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-3 ${cardBg}">
+                <div>
+                  <div class="flex flex-wrap items-center gap-2">
+                    <span class="text-base font-extrabold text-brand">${w.code}</span>
+                    <span class="text-xs font-medium text-slate-500">${w.startLabel} – ${w.endLabel}</span>
+                    ${isNext ? '<span class="px-1.5 py-0.5 text-[10px] font-bold rounded bg-brand text-white">NAJBLIŻSZY</span>' : ''}
+                    ${badgeHtml}
+                  </div>
+                  ${(w.changeType !== 'Plan' || w.notes) ? `
+                    <p class="text-xs text-slate-600 mt-1.5">
+                      <span class="font-semibold">${escapeHTML(w.changeType)}</span>${w.notes ? ` &bull; ${escapeHTML(w.notes)}` : ''}
+                    </p>
+                  ` : ''}
+                </div>
+                <button type="button" data-person-edit-week="${w.num}" class="shrink-0 w-full sm:w-auto px-4 py-2.5 sm:py-2 rounded-xl text-xs font-bold text-brand bg-brand-50 hover:bg-brand-100 border border-brand-100 transition active:scale-[0.98]">
+                  Zgłoś zamianę / zmianę
+                </button>
+              </div>
+            `;
+          }).join('')}
+        </div>
+      `;
+
+      container.querySelectorAll('button[data-person-mode]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.personViewMode = btn.getAttribute('data-person-mode');
+          renderPerson(personIdx);
+        });
+      });
+
+      container.querySelectorAll('button[data-person-edit-week]').forEach(btn => {
+        btn.addEventListener('click', () => openEditModal(Number(btn.getAttribute('data-person-edit-week'))));
+      });
+    }
+
+    function renderApp() {
+      renderTabs();
+      if (state.activeTab === 'overview') renderOverview();
+      else if (state.activeTab === 'balance') renderBalance();
+      else if (state.activeTab.startsWith('person-')) {
+        renderPerson(Number(state.activeTab.split('-')[1]));
+      }
+    }
+
+    // Modal: Edycja tygodnia
+    function openEditModal(weekNum) {
+      const w = state.weeks.find(x => x.num === weekNum);
+      if (!w) return;
+      state.editingWeekNum = weekNum;
+
+      document.getElementById('edit-modal-title').textContent = `Tydzień ${w.code}`;
+      document.getElementById('edit-modal-subtitle').textContent = `${w.startLabel} – ${w.endLabel} (Q${w.quarter})`;
+      document.getElementById('edit-base-person').textContent = state.team[w.baseIdx];
+
+      const actSel = document.getElementById('edit-actual-select');
+      actSel.innerHTML = state.team.map((name, idx) =>
+        `<option value="${idx}" ${w.actualIdx === idx ? 'selected' : ''}>${escapeHTML(name)}</option>`
+      ).join('');
+
+      const typeSel = document.getElementById('edit-type-select');
+      typeSel.innerHTML = CHANGE_TYPES.map(ct =>
+        `<option value="${ct}" ${w.changeType === ct ? 'selected' : ''}>${ct}</option>`
+      ).join('');
+
+      document.getElementById('edit-notes-input').value = w.notes || '';
+
+      const m = document.getElementById('edit-modal');
+      m.classList.remove('hidden');
+      m.classList.add('flex');
+    }
+
+    function closeEditModal() {
+      const m = document.getElementById('edit-modal');
+      m.classList.add('hidden');
+      m.classList.remove('flex');
+      state.editingWeekNum = null;
+    }
+
+    // Modal: Szybka zamiana 1:1
+    function openSwapModal(preselectedWeekNum) {
+      const m = document.getElementById('swap-modal');
+      const sel1 = document.getElementById('swap-week-1');
+      const sel2 = document.getElementById('swap-week-2');
+      document.getElementById('swap-error').classList.add('hidden');
+
+      const opts = state.weeks.map(w =>
+        `<option value="${w.num}">${w.code} (${w.startLabel}–${w.endLabel}) — ${escapeHTML(state.team[w.actualIdx])}</option>`
+      ).join('');
+      sel1.innerHTML = opts;
+      sel2.innerHTML = opts;
+
+      const w1Def = preselectedWeekNum || getCurrentOrNextWeekNum();
+      sel1.value = String(w1Def);
+      sel2.value = String(w1Def < 52 ? w1Def + 1 : 1);
+      updateSwapPreview();
+
+      m.classList.remove('hidden');
+      m.classList.add('flex');
+    }
+
+    function closeSwapModal() {
+      const m = document.getElementById('swap-modal');
+      m.classList.add('hidden');
+      m.classList.remove('flex');
+    }
+
+    function updateSwapPreview() {
+      const w1Num = Number(document.getElementById('swap-week-1').value);
+      const w2Num = Number(document.getElementById('swap-week-2').value);
+      const preview = document.getElementById('swap-preview');
+      const w1 = state.weeks.find(x => x.num === w1Num);
+      const w2 = state.weeks.find(x => x.num === w2Num);
+      if (!w1 || !w2) return;
+      if (w1.num === w2.num) {
+        preview.innerHTML = '<span class="text-amber-700 font-semibold">Wybierz dwa różne tygodnie.</span>';
+        return;
+      }
+      const p1 = escapeHTML(state.team[w1.actualIdx]);
+      const p2 = escapeHTML(state.team[w2.actualIdx]);
+      preview.innerHTML = `
+        <div class="font-bold text-slate-800 mb-1">Podgląd po zamianie:</div>
+        <ul class="space-y-1">
+          <li><strong>${w1.code}</strong>: ${p1} &rarr; <strong class="text-brand">${p2}</strong></li>
+          <li><strong>${w2.code}</strong>: ${p2} &rarr; <strong class="text-brand">${p1}</strong></li>
+        </ul>
+      `;
+    }
+
+    // Eksport CSV (UTF-8 BOM dla Excela)
+    function exportCSV() {
+      const headers = ['Tydzień', 'Od', 'Do', 'Kwartał', 'Cykl bazowy', 'Faktycznie II zmiana', 'Status', 'Typ zmiany', 'Uwagi / Powód'];
+      const rows = state.weeks.map(w => [
+        w.code, w.startISO, w.endISO, `Q${w.quarter}`,
+        state.team[w.baseIdx], state.team[w.actualIdx],
+        w.actualIdx !== w.baseIdx ? 'ZMIANA' : 'Plan',
+        w.changeType, w.notes
+      ].map(v => `"${String(v).replace(/"/g, '""')}"`).join(';'));
+
+      const csv = '\uFEFF' + [headers.join(';'), ...rows].join('\r\n');
+      const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'harmonogram_ii_zmiana_automatycy_2027.csv';
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      showToast('Wyeksportowano plik CSV');
+    }
+
+    // Podpięcie globalnych przycisków
+    document.getElementById('btn-open-swap').addEventListener('click', () => openSwapModal());
+    document.getElementById('btn-export-csv').addEventListener('click', exportCSV);
+
+    document.getElementById('edit-modal-close').addEventListener('click', closeEditModal);
+    document.getElementById('edit-cancel-btn').addEventListener('click', closeEditModal);
+    document.getElementById('edit-quick-swap-btn').addEventListener('click', () => {
+      const num = state.editingWeekNum;
+      closeEditModal();
+      openSwapModal(num);
+    });
+    document.getElementById('edit-save-btn').addEventListener('click', () => {
+      const w = state.weeks.find(x => x.num === state.editingWeekNum);
+      if (!w) return;
+      w.actualIdx = Number(document.getElementById('edit-actual-select').value);
+      w.changeType = document.getElementById('edit-type-select').value;
+      w.notes = document.getElementById('edit-notes-input').value.trim();
+      closeEditModal();
+      renderApp();
+      saveToCloud(`Zapisano zmiany w ${w.code}`);
+    });
+
+    document.getElementById('swap-modal-close').addEventListener('click', closeSwapModal);
+    document.getElementById('swap-cancel').addEventListener('click', closeSwapModal);
+    document.getElementById('swap-week-1').addEventListener('change', updateSwapPreview);
+    document.getElementById('swap-week-2').addEventListener('change', updateSwapPreview);
+    document.getElementById('swap-confirm').addEventListener('click', () => {
+      const w1Num = Number(document.getElementById('swap-week-1').value);
+      const w2Num = Number(document.getElementById('swap-week-2').value);
+      const err = document.getElementById('swap-error');
+      if (w1Num === w2Num) {
+        err.textContent = 'Wybierz dwa różne tygodnie, aby wykonać zamianę.';
+        err.classList.remove('hidden');
+        return;
+      }
+      const w1 = state.weeks.find(x => x.num === w1Num);
+      const w2 = state.weeks.find(x => x.num === w2Num);
+      if (!w1 || !w2) return;
+
+      const tmp = w1.actualIdx;
+      w1.actualIdx = w2.actualIdx;
+      w2.actualIdx = tmp;
+      w1.changeType = 'Zamiana 1:1';
+      w2.changeType = 'Zamiana 1:1';
+      const n1 = `Zamiana z ${w2.code}`;
+      const n2 = `Zamiana z ${w1.code}`;
+      w1.notes = w1.notes ? `${w1.notes}; ${n1}` : n1;
+      w2.notes = w2.notes ? `${w2.notes}; ${n2}` : n2;
+
+      closeSwapModal();
+      renderApp();
+      saveToCloud(`Zamieniono ${w1.code} ↔ ${w2.code}`);
+    });
+
+    document.getElementById('reset-cancel').addEventListener('click', () => {
+      const m = document.getElementById('reset-modal');
+      m.classList.add('hidden');
+      m.classList.remove('flex');
+    });
+    document.getElementById('reset-confirm').addEventListener('click', () => {
+      state.weeks = generateBaseWeeks();
+      const m = document.getElementById('reset-modal');
+      m.classList.add('hidden');
+      m.classList.remove('flex');
+      renderApp();
+      saveToCloud('Przywrócono plan bazowy 2027');
+    });
+
+    // Start aplikacji
+    initFirebase();
+  </script>
+</body>
+</html>
